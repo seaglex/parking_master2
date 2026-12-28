@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#15232d" />
+  <title>Parking Master · 停车仿真</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="viewport" aria-label="三维停车仿真场景"></div>
+  <header class="topbar glass">
+    <div class="brand"><span class="brand-mark">P</span><div><strong>Parking Master</strong><small>低速停车仿真</small></div></div>
+    <label class="target-picker">目标车位<select id="target-select" aria-label="目标车位"></select></label>
+    <div class="view-switch" aria-label="相机视角">
+      <button data-camera="overview" class="active">全景</button>
+      <button data-camera="follow">跟车</button>
+      <button data-camera="top">俯视</button>
+      <span class="separator"></span>
+      <button id="projection-button">透视模式</button>
+    </div>
+    <div class="top-actions">
+      <button id="replay-button" title="回放本次操作">回放 <span id="replay-duration">0s</span></button>
+      <button id="reset-button" class="primary">重新开始</button>
+    </div>
+  </header>
+
+  <aside class="telemetry glass">
+    <div class="status-line"><span id="drive-status" class="status stopped">停止</span><span id="speed-value">0.0 km/h</span></div>
+    <div class="metric"><span>方向盘</span><strong id="steering-value">0°</strong></div>
+    <div class="metric"><span>目标</span><strong id="target-value">—</strong></div>
+    <h2>车身与车位边界 <label class="distance-toggle"><input id="show-distances" type="checkbox" checked> 显示</label></h2>
+    <div id="distance-panel">
+    <div class="clearance"><span>前</span><div><i id="bar-front"></i></div><b id="clear-front">—</b></div>
+    <div class="clearance"><span>后</span><div><i id="bar-rear"></i></div><b id="clear-rear">—</b></div>
+    <div class="clearance"><span>左</span><div><i id="bar-left"></i></div><b id="clear-left">—</b></div>
+    <div class="clearance"><span>右</span><div><i id="bar-right"></i></div><b id="clear-right">—</b></div>
+    <p class="distance-note">负值表示车身越过该边界</p>
+    </div>
+    <div id="contact-list" class="contacts"></div>
+  </aside>
+
+  <section class="driving-controls glass" aria-label="车辆控制">
+    <div class="gear-controls">
+      <span class="control-title">挡位</span>
+      <button id="gear-forward"><kbd>W</kbd> 按住前进</button>
+      <button id="gear-stop" class="active"><kbd>Space</kbd> 停止</button>
+      <button id="gear-reverse"><kbd>S</kbd> 按住后退</button>
+    </div>
+    <div class="steering-controls">
+      <div class="steering-wheel" id="steering-wheel"><span></span></div>
+      <div class="steering-actions">
+        <span class="control-title">方向盘 <small>每次 90°</small></span>
+        <div><button id="steer-left">↶ 左转</button><button id="steer-center">回正</button><button id="steer-right">右转 ↷</button></div>
+        <input id="steering-slider" type="range" min="-540" max="540" step="5" value="0" aria-label="方向盘角度" />
+      </div>
+    </div>
+  </section>
+
+  <div class="keyboard-help glass">按住 W/S 前进后退 · 松开即停 · A/D 转向 · C 回正 · R 重置 · 拖动画面旋转视角</div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="success-banner" class="success-banner glass"><strong>入库成功</strong><span>车身已完全进入目标车位</span><button id="success-reset">再试一次</button></div>
+  <div id="replay-indicator" class="replay-indicator">正在回放 <span id="replay-progress"></span></div>
+  <div id="loading" class="loading"><div class="loader"></div><strong>正在加载停车场</strong><span>准备车辆与材质…</span></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

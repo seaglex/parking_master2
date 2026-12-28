@@ -1,0 +1,49 @@
+# 示例停车场：左侧倒车入库（靠墙车位最难），中间马路，右侧侧方（靠墙车位更危险）
+# 俯视：+x 向右，+y 向上；单位 m / deg；box = [xmin, ymin, xmax, ymax]
+# 马路为 x[5.30, 11.00]、y[0.00, 11.40] 的空白区域，底边开口，不设路沿
+vehicle_asset: assets/sedan1
+
+slot_sizes:
+  slot_perpendicular: [5.30, 2.60]
+  slot_parallel: [5.70, 2.40]
+
+player_start: [8.15, -1.50, 90]   # 从马路下方开口驶入
+
+areas:
+  # 左上角整块墙：压在倒车车位列顶端，紧邻它的 index 2 最难
+  - name: upper_left_wall
+    kind: wall
+    box: [-0.15, 7.80, 5.30, 11.40]
+
+  # 左下角左边是路沿，右边是倒车停车位
+  - name: left_curb
+    kind: curb
+    box: [-0.15, 0.00, 0.00, 7.80]
+
+  - name: left_slots
+    kind: slot_perpendicular
+    box: [0.00, 0.00, 5.30, 7.80]   # 深 5.30 × 宽 7.80 → 3 个车位，编号沿 y 小到大
+    heading: 0                       # 车头朝 +x（朝马路）
+
+  # 底边路沿：除马路开口外，下方均为马路牙子
+  - name: bottom_left_curb
+    kind: curb
+    box: [-0.15, -0.15, 5.30, 0.00]
+
+  - name: bottom_right_curb
+    kind: curb
+    box: [11.00, -0.15, 13.55, 0.00]
+
+  # 右侧侧方停车：右下靠路沿，右上靠墙
+  - name: right_lower_curb
+    kind: curb
+    box: [13.40, 0.00, 13.55, 5.70]
+
+  - name: right_upper_wall
+    kind: wall
+    box: [13.40, 5.70, 13.70, 11.40]
+
+  - name: right_slots
+    kind: slot_parallel
+    box: [11.00, 0.00, 13.40, 11.40]  # 长 11.40 × 宽 2.40 → 2 个车位，编号沿 y 小到大
+    heading: 90                        # 车头朝 +y
